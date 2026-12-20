@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as QuranIndexRouteImport } from './routes/quran.index'
+import { Route as QuranSurahIndexRouteImport } from './routes/quran.$surah.index'
+import { Route as QuranSurahAyahRouteImport } from './routes/quran.$surah.$ayah'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranIndexRoute = QuranIndexRouteImport.update({
+  id: '/quran/',
+  path: '/quran/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranSurahIndexRoute = QuranSurahIndexRouteImport.update({
+  id: '/quran/$surah/',
+  path: '/quran/$surah/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranSurahAyahRoute = QuranSurahAyahRouteImport.update({
+  id: '/quran/$surah/$ayah',
+  path: '/quran/$surah/$ayah',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/journal': typeof JournalRoute
+  '/progress': typeof ProgressRoute
+  '/quran/': typeof QuranIndexRoute
+  '/quran/$surah/$ayah': typeof QuranSurahAyahRoute
+  '/quran/$surah/': typeof QuranSurahIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/journal': typeof JournalRoute
+  '/progress': typeof ProgressRoute
+  '/quran': typeof QuranIndexRoute
+  '/quran/$surah/$ayah': typeof QuranSurahAyahRoute
+  '/quran/$surah': typeof QuranSurahIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/journal': typeof JournalRoute
+  '/progress': typeof ProgressRoute
+  '/quran/': typeof QuranIndexRoute
+  '/quran/$surah/$ayah': typeof QuranSurahAyahRoute
+  '/quran/$surah/': typeof QuranSurahIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/journal'
+    | '/progress'
+    | '/quran/'
+    | '/quran/$surah/$ayah'
+    | '/quran/$surah/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/journal'
+    | '/progress'
+    | '/quran'
+    | '/quran/$surah/$ayah'
+    | '/quran/$surah'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/journal'
+    | '/progress'
+    | '/quran/'
+    | '/quran/$surah/$ayah'
+    | '/quran/$surah/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  JournalRoute: typeof JournalRoute
+  ProgressRoute: typeof ProgressRoute
+  QuranIndexRoute: typeof QuranIndexRoute
+  QuranSurahAyahRoute: typeof QuranSurahAyahRoute
+  QuranSurahIndexRoute: typeof QuranSurahIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/': {
+      id: '/quran/'
+      path: '/quran'
+      fullPath: '/quran/'
+      preLoaderRoute: typeof QuranIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/$surah/': {
+      id: '/quran/$surah/'
+      path: '/quran/$surah'
+      fullPath: '/quran/$surah/'
+      preLoaderRoute: typeof QuranSurahIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/$surah/$ayah': {
+      id: '/quran/$surah/$ayah'
+      path: '/quran/$surah/$ayah'
+      fullPath: '/quran/$surah/$ayah'
+      preLoaderRoute: typeof QuranSurahAyahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  JournalRoute: JournalRoute,
+  ProgressRoute: ProgressRoute,
+  QuranIndexRoute: QuranIndexRoute,
+  QuranSurahAyahRoute: QuranSurahAyahRoute,
+  QuranSurahIndexRoute: QuranSurahIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
